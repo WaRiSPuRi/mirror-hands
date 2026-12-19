@@ -52,6 +52,21 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 5000);
 
+// Pixel shift: the faint clock and player drift a few pixels every few minutes,
+// so nothing sits on exactly the same pixels for hours (avoids image retention).
+{
+  const R = 6, STEPS = 8;
+  let step = Math.floor(Math.random() * STEPS);
+  const shift = () => {
+    step = (step + 1) % STEPS;
+    const a = (step / STEPS) * Math.PI * 2;
+    document.documentElement.style.setProperty('--sx', `${Math.round(Math.cos(a) * R)}px`);
+    document.documentElement.style.setProperty('--sy', `${Math.round(Math.sin(a) * R)}px`);
+  };
+  shift();
+  setInterval(shift, 3 * 60 * 1000);
+}
+
 const presence = new Presence({ ...PRESENCE_CONFIG, awayAfterMs: (cfg.away?.afterSeconds ?? 90) * 1000 });
 presence.poke(performance.now()); // start awake so the passcode screen can be seen
 function setAway(away) { document.body.classList.toggle('is-away', away); }

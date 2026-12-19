@@ -25,6 +25,9 @@ body.pointer-awake { cursor: auto; }
   opacity: 0; pointer-events: none; transition: opacity 1.6s ease;
 }
 body.is-away .away { opacity: 1; pointer-events: auto; }
+.away-time, .away-date {
+  transform: translate(var(--sx, 0), var(--sy, 0)); transition: transform 6s ease-in-out;
+}
 .away-time {
   font-family: var(--serif); font-weight: 200; letter-spacing: -.03em;
   font-size: calc(15 * var(--u)); line-height: 1; color: var(--ink); opacity: .32;
@@ -46,7 +49,8 @@ body.is-away .away { opacity: 1; pointer-events: auto; }
 
 /* ── Prayer player (sits above the bottom row of the dashboard) ── */
 .np {
-  position: fixed; left: 50%; transform: translateX(-50%); z-index: 11;
+  position: fixed; left: 50%; z-index: 11;
+  transform: translate(calc(-50% + var(--sx, 0)), var(--sy, 0)); transition: transform 6s ease-in-out;
   bottom: calc(64 * var(--u)); width: calc(62 * var(--u));
   display: flex; align-items: center; gap: calc(2 * var(--u));
   padding: calc(1.4 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u));
