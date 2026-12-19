@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Mirror</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <!-- The Family Dashboard, in Mirror mode -->
+  <iframe id="dash" title="Family Dashboard" allow="autoplay; fullscreen"></iframe>
+
+  <!-- Nobody around: just a faint clock on the glass -->
+  <div id="away" class="away" aria-hidden="true">
+    <p class="away-time" id="away-time">--:--</p>
+    <p class="away-date" id="away-date"></p>
+  </div>
+
+  <!-- Hand cursor -->
+  <canvas id="hands" class="hands"></canvas>
+
+  <!-- Short confirmations ("Done: take out recycling") -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Prayer player -->
+  <div id="np" class="np" hidden>
+    <div id="np-video" class="np-video"></div>
+    <div class="np-info">
+      <p class="np-label" id="np-label">Morning prayers</p>
+      <p class="np-title" id="np-title"></p>
+      <div class="np-vol"><span id="np-vol-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- Camera / setup messages -->
+  <p id="status" class="status"></p>
+  <button id="fs" class="fs" type="button" title="Full screen (Esc to leave)">⛶</button>
+
+  <video id="cam" playsinline muted hidden></video>
+
+  <script src="config.js?v=1"></script>
+  <script type="module" src="src/main.js?v=1"></script>
+</body>
+</html>

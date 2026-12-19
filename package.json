@@ -1,0 +1,9 @@
+{
+  "name": "mirror-hands",
+  "private": true,
+  "type": "module",
+  "description": "Hand tracking for the Lululemon Mirror: air controls, wake-up and the morning prayer player.",
+  "scripts": {
+    "test": "node --test tests/gestures.test.mjs tests/controls.test.mjs tests/presence.test.mjs"
+  }
+}

@@ -1,0 +1,87 @@
+/* Mirror Hands: everything sits on black, so the two-way glass reflects
+   wherever nothing is drawn. One warm accent, used only for feedback. */
+:root {
+  --ink: #f4efe7; --soft: #c8c0b3; --muted: #8b8478; --gold: #e9c47e;
+  --rule: rgba(244, 239, 231, .16);
+  --u: 1vw;
+  --serif: "Fraunces", Georgia, serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body {
+  color: var(--ink); cursor: none;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+body.pointer-awake { cursor: auto; }
+
+#dash { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+
+/* ── Away: the faint clock ── */
+.away {
+  position: fixed; inset: 0; z-index: 5; background: #000;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: calc(14 * var(--u));
+  opacity: 0; pointer-events: none; transition: opacity 1.6s ease;
+}
+body.is-away .away { opacity: 1; pointer-events: auto; }
+.away-time {
+  font-family: var(--serif); font-weight: 200; letter-spacing: -.03em;
+  font-size: calc(15 * var(--u)); line-height: 1; color: var(--ink); opacity: .32;
+}
+.away-date { font-size: calc(2.2 * var(--u)); color: var(--soft); opacity: .3; margin-top: calc(1.4 * var(--u)); }
+
+/* ── Hand cursor layer ── */
+.hands { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; left: 50%; bottom: calc(86 * var(--u)); z-index: 12;
+  transform: translate(-50%, 12px); opacity: 0; transition: opacity .3s, transform .3s;
+  padding: calc(1.4 * var(--u)) calc(3 * var(--u)); border: 1px solid var(--rule); border-radius: 999px;
+  background: rgba(0,0,0,.72); font-size: calc(2.3 * var(--u)); color: var(--ink); white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast b { color: var(--gold); font-weight: 600; }
+
+/* ── Prayer player (sits above the bottom row of the dashboard) ── */
+.np {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 11;
+  bottom: calc(64 * var(--u)); width: calc(62 * var(--u));
+  display: flex; align-items: center; gap: calc(2 * var(--u));
+  padding: calc(1.4 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u));
+  background: #000;
+}
+.np-video { width: calc(19 * var(--u)); aspect-ratio: 16 / 9; border-radius: calc(.9 * var(--u)); overflow: hidden; flex: none; background: #111; }
+.np-video iframe { width: 100%; height: 100%; display: block; }
+.np-info { min-width: 0; flex: 1; }
+.np-label { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: calc(2.1 * var(--u)); }
+.np-title {
+  font-size: calc(1.9 * var(--u)); color: var(--soft); margin-top: calc(.4 * var(--u));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.np-vol { height: 3px; background: var(--rule); border-radius: 2px; margin-top: calc(1.2 * var(--u)); overflow: hidden; }
+.np-vol span { display: block; height: 100%; width: 70%; background: var(--gold); transition: width .15s; }
+body.np-paused .np-label::after { content: " · paused"; color: var(--muted); }
+
+/* ── Status line (camera problems, first-run hints) ── */
+.status {
+  position: fixed; left: calc(2 * var(--u)); bottom: calc(1.2 * var(--u)); z-index: 13;
+  font-size: calc(1.5 * var(--u)); color: var(--muted); max-width: 80%;
+  transition: opacity .6s;
+}
+.status:empty { opacity: 0; }
+
+/* ── Tiny full-screen button ── */
+.fs {
+  position: fixed; right: calc(1.2 * var(--u)); bottom: calc(1.2 * var(--u)); z-index: 14;
+  width: 22px; height: 22px; padding: 0; border-radius: 6px; font-size: 12px; line-height: 1;
+  background: none; border: 1px solid var(--rule); color: var(--muted); cursor: pointer;
+  opacity: .12; transition: opacity .3s;
+}
+body.pointer-awake .fs { opacity: .7; }
+.fs:hover { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .away, .toast, .np-vol span { transition: none; }
+}
