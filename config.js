@@ -12,7 +12,7 @@ window.MIRROR_CONFIG = {
 
   // Morning prayers (YouTube video or playlist link).
   prayer: {
-    youtube: "",          // paste the link here
+    youtube: "https://www.youtube.com/watch?v=3sCYDqIRm80",
     time: "06:30",        // starts by itself at this time (24 h); "" to turn off
     volume: 70,           // 0–100
   },
